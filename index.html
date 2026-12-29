@@ -826,6 +826,7 @@ nav {
     border-color: rgba(168,121,255,.2);
 }
 
+
 .certification {
     margin-top: 30px;
     padding: 30px;
@@ -834,6 +835,10 @@ nav {
     justify-content: space-between;
     align-items: center;
     gap: 30px;
+}
+
+.certification-info {
+    flex: 1;
 }
 
 .certification h3 {
@@ -846,10 +851,62 @@ nav {
     color: var(--muted);
 }
 
-.cert-icon {
-    font-size: 32px;
-    color: var(--purple);
+.cert-description {
+    margin-top: 12px;
 }
+
+.cert-verified {
+    display: inline-block;
+    margin-top: 22px;
+    color: var(--purple);
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.certificate-preview {
+    position: relative;
+    display: block;
+    width: 340px;
+    max-width: 45%;
+    overflow: hidden;
+    border: 1px solid rgba(168,121,255,.3);
+    border-radius: 5px;
+    background: #17151d;
+}
+
+.certificate-preview img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    padding: 10px;
+    transition: transform .4s ease;
+}
+
+.certificate-preview:hover img {
+    transform: scale(1.04);
+}
+
+.certificate-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(8,8,11,.7);
+    color: white;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    opacity: 0;
+    transition: .3s;
+}
+
+.certificate-preview:hover .certificate-overlay {
+    opacity: 1;
+}
+
 
 /* FUTURE */
 
@@ -1173,10 +1230,23 @@ footer span:last-child {
         padding: 25px;
     }
 
-    .certification {
-        padding: 25px;
-        align-items: flex-start;
-    }
+    
+.certification {
+    padding: 25px;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.certificate-preview {
+    width: 100%;
+    max-width: 100%;
+}
+
+.certificate-overlay {
+    opacity: 1;
+    background: rgba(8,8,11,.45);
+}
+
 
     .future-content {
         padding: 35px 25px;
@@ -1578,16 +1648,43 @@ footer span:last-child {
 
         </div>
 
+        
         <div class="certification reveal">
-            <div>
+
+            <div class="certification-info">
                 <div class="section-label">EDUCATION / CERTIFICATION</div>
+
                 <h3>Full-Stack Web Development</h3>
+
                 <p>Digital World Tech Academy</p>
-                <p style="margin-top:12px;">Completed training and certification in web development.</p>
+
+                <p class="cert-description">
+                    Completed training and certification in web development.
+                </p>
+
+                <span class="cert-verified">
+                    ✳ PROFESSIONAL CERTIFICATION
+                </span>
             </div>
 
-            <div class="cert-icon">✳</div>
+            <a href="images/certificate.png"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="certificate-preview">
+
+                <img
+                    src="images/full-stack-certificate.png"
+                    alt="Full-Stack Web Development Certificate"
+                >
+
+                <span class="certificate-overlay">
+                    VIEW CERTIFICATE ↗
+                </span>
+
+            </a>
+
         </div>
+
 
     </div>
 </section>
